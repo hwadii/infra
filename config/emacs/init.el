@@ -188,12 +188,13 @@
               ("_" . dired-create-empty-file))
   :custom
   (dired-dwim-target t)
-  (dired-listing-switches "-vhal --group-directories-first")
+  (dired-listing-switches "-vhalgo --group-directories-first")
   (dired-mouse-drag-files t)
   (dired-use-ls-dired t)
   (dired-recursive-copies 'always)
   (dired-recursive-deletes 'always)
   (dired-create-destination-dirs 'ask)
+  (dired-create-destination-dirs-on-trailing-dirsep t)
   (dired-kill-when-opening-new-dired-buffer t)
   (dired-auto-revert-buffer t)
   (insert-directory-program (if (eq system-type 'darwin) "gls" "ls"))
@@ -495,7 +496,9 @@ The DWIM behaviour of this command is as follows:
   (magit-diff-use-indicator-faces t)
   (magit-delete-by-moving-to-trash nil)
   (magit-branch-name-suggestions '("wh/"))
-  (magit-prefer-remote-upstream t))
+  (magit-prefer-remote-upstream t)
+  (magit-diff-extra-stat-arguments
+   '("--stat-width=250" "--stat-name-width=200" "--stat-graph-width=20")))
 (use-package forge
   :ensure t
   :after magit
@@ -527,6 +530,7 @@ The DWIM behaviour of this command is as follows:
      (sql . t)))
   :custom
   (org-hide-emphasis-markers nil)
+  (org-agenda-files '("~/dev/notes/diary.org"))
   :hook
   (org-mode . auto-fill-mode))
 (use-package org-modern
@@ -804,7 +808,7 @@ is reused."
                         casual-ibuffer-init casual-image-init
                         casual-info-init casual-compile-init
                         casual-man-init casual-org-init casual-re-builder-init
-                        casual-avy-init))
+                        casual-avy-init casual-agenda-init))
   (casual-lib-use-unicode nil)
   :bind
   (:map wh-map ("t" . casual-timezone-tmenu))
@@ -1321,7 +1325,16 @@ is reused."
   (shell-command-prompt-show-cwd t)
   (shell-completion-execonly nil)
   (async-shell-command-buffer 'rename-buffer))
-
+(use-package kirigami
+  :ensure t
+  :hook ((prog-mode yaml-ts-mode) . hs-minor-mode)
+  :bind
+  ("C-c z o" . kirigami-open-fold)
+  ("C-c z O" . kirigami-open-fold-rec)
+  ("C-c z r" . kirigami-open-folds)
+  ("C-c z c" . kirigami-close-fold)
+  ("C-c z m" . kirigami-close-folds)
+  ("C-c z a" . kirigami-toggle-fold))
 
 (setopt disabled-command-function nil)
 

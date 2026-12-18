@@ -1,3 +1,10 @@
+* Refactoring ideas
+
+- Modules as /profiles/ instead of per-host module directories (modules/server,
+  modules/vps): each service a self-contained toggleable profile so hosts pick
+  individual =modules/profiles/<name>= imports instead of an all-or-nothing
+  default.nix.
+
 * NixOS 26.11: new services and modules
 
 ** Worth trying on balerion

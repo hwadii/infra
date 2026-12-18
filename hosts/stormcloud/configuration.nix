@@ -8,7 +8,6 @@
     # Include the results of the hardware scan.
     ./hardware-configuration.nix
     ./disk-config.nix
-    ./services
   ];
 
   nix.settings.trusted-users = [

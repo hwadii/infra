@@ -79,13 +79,13 @@
         ];
       };
 
-      # Hetzner Cloud aarch64 VPS (Helsinki), converted from Ubuntu.
       nixosConfigurations.stormcloud = nixpkgs.lib.nixosSystem {
         system = "aarch64-linux";
         specialArgs = { inherit inputs; };
         modules = [
           disko.nixosModules.disko
           ./hosts/stormcloud/configuration.nix
+          ./modules/vps
         ];
       };
 
