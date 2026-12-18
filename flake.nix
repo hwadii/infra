@@ -16,25 +16,21 @@
       url = "github:NixOS/nixos-hardware/master";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    flake-utils.url = "github:numtide/flake-utils";
   };
 
   outputs =
-    inputs@{
-      nixpkgs,
-      nixpkgs-unstable,
-      home-manager,
-      disko,
-      nixos-hardware,
-      ...
+    inputs@{ nixpkgs
+    , nixpkgs-unstable
+    , home-manager
+    , disko
+    , nixos-hardware
+    , flake-utils
+    , ...
     }:
-    let
-      system = "x86_64-linux";
-      pkgs = import nixpkgs { inherit system; };
-      pkgs-unstable = import nixpkgs-unstable { inherit system; };
-    in
     {
       nixosConfigurations.caraxes = nixpkgs.lib.nixosSystem {
-        inherit system;
+        system = "x86_64-linux";
         specialArgs = { inherit inputs; };
         modules = [
           ./hosts/caraxes/configuration.nix
@@ -45,13 +41,15 @@
             home-manager.users.wadii = {
               imports = [ ./modules ];
             };
-            home-manager.extraSpecialArgs = { inherit pkgs-unstable; };
+            home-manager.extraSpecialArgs = {
+              pkgs-unstable = import nixpkgs-unstable { system = "x86_64-linux"; };
+            };
           }
         ];
       };
 
       nixosConfigurations.sheepstealer = nixpkgs.lib.nixosSystem {
-        inherit system;
+        system = "x86_64-linux";
         specialArgs = { inherit inputs; };
         modules = [
           disko.nixosModules.disko
@@ -64,14 +62,19 @@
             home-manager.users.wadii = {
               imports = [ ./modules ];
             };
-            home-manager.extraSpecialArgs = { inherit pkgs-unstable; };
+            home-manager.extraSpecialArgs = {
+              pkgs-unstable = import nixpkgs-unstable { system = "x86_64-linux"; };
+            };
           }
         ];
       };
 
       nixosConfigurations.balerion = nixpkgs.lib.nixosSystem {
-        inherit system;
-        specialArgs = { inherit inputs pkgs-unstable; };
+        system = "x86_64-linux";
+        specialArgs = {
+          inherit inputs;
+          pkgs-unstable = import nixpkgs-unstable { system = "x86_64-linux"; };
+        };
         modules = [
           disko.nixosModules.disko
           ./hosts/balerion/configuration.nix
@@ -81,7 +84,10 @@
 
       nixosConfigurations.stormcloud = nixpkgs.lib.nixosSystem {
         system = "aarch64-linux";
-        specialArgs = { inherit inputs; };
+        specialArgs = {
+          inherit inputs;
+          pkgs-unstable = import nixpkgs-unstable { system = "aarch64-linux"; };
+        };
         modules = [
           disko.nixosModules.disko
           ./hosts/stormcloud/configuration.nix
@@ -89,12 +95,28 @@
         ];
       };
 
-      devShells.${system}.default = pkgs.mkShell {
-        buildInputs = with pkgs; [
-          just
-          nil
-          nixpkgs-fmt
-        ];
-      };
-    };
+    }
+    // flake-utils.lib.eachSystem [
+      "x86_64-linux"
+      "aarch64-linux"
+      "aarch64-darwin" # devshell for driving remote rebuilds from the Mac
+    ]
+      (
+        system:
+        let
+          pkgs = nixpkgs.legacyPackages.${system};
+        in
+        {
+          devShells.default = pkgs.mkShell {
+            buildInputs = with pkgs; [
+              just
+              nil
+              nixpkgs-fmt
+              # Lets non-NixOS machines (e.g. the Mac) drive remote rebuilds
+              # via `just rebuild <host>`, which uses --build-host/--target-host.
+              nixos-rebuild
+            ];
+          };
+        }
+      );
 }
