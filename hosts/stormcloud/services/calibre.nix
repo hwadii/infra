@@ -7,6 +7,18 @@
   environment.systemPackages = [ pkgs.calibre ];
 
   nixpkgs.overlays = [
+    # pytest-check fails its own test suite on aarch64, which
+    # breaks the flask-limiter -> calibre-web build chain.
+    (final: prev: {
+      python314Packages = prev.python314Packages.overrideScope (pyFinal: pyPrev: {
+        pytest-check = pyPrev.pytest-check.overridePythonAttrs (_: {
+          doCheck = false;
+        });
+        flask-limiter = pyPrev.flask-limiter.overridePythonAttrs (_: {
+          doCheck = false;
+        });
+      });
+    })
     (final: prev: {
       calibre-web = prev.calibre-web.overridePythonAttrs (old: {
         postInstall = (old.postInstall or "") + ''
