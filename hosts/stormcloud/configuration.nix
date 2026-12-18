@@ -1,5 +1,5 @@
 # stormcloud: Hetzner Cloud aarch64 VPS (Helsinki)
-# Services: miniflux, wallabag, calibre-web, send2ereader, caddy
+# Services: miniflux, wallabag, calibre-web, caddy
 
 { config, lib, pkgs, ... }:
 

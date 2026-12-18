@@ -11,9 +11,6 @@
       "feed.exondation.com".extraConfig = ''
         reverse_proxy 127.0.0.1:2000
       '';
-      "books.exondation.com".extraConfig = ''
-        reverse_proxy 127.0.0.1:3001
-      '';
       "calibre.exondation.com".extraConfig = ''
         reverse_proxy 127.0.0.1:8083
       '';

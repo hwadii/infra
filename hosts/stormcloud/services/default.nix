@@ -5,6 +5,5 @@
     ./miniflux.nix
     ./calibre.nix
     ./wallabag.nix
-    ./send2ereader.nix
   ];
 }
