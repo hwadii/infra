@@ -1,7 +1,12 @@
 # stormcloud: Hetzner Cloud aarch64 VPS (Helsinki)
 # Services: miniflux, wallabag, calibre-web, caddy
 
-{ config, lib, pkgs, ... }:
+{
+  config,
+  lib,
+  pkgs,
+  ...
+}:
 
 {
   imports = [

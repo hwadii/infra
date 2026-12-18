@@ -2,7 +2,12 @@
 # your system.  Help is available in the configuration.nix(5) man page
 # and in the NixOS manual (accessible by running ‘nixos-help’).
 
-{ modulesPath, lib, pkgs, ... }:
+{
+  modulesPath,
+  lib,
+  pkgs,
+  ...
+}:
 
 {
   imports = [
@@ -11,7 +16,10 @@
     ./disk-config.nix
   ];
 
-  nix.settings.trusted-users = [ "wadii" "root" ];
+  nix.settings.trusted-users = [
+    "wadii"
+    "root"
+  ];
 
   nix.gc = {
     automatic = true;

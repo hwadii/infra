@@ -23,10 +23,9 @@
       enableBookConversion = true;
       calibreLibrary = "/mnt/a/books";
     };
-    package =
-      pkgs.calibre-web.overridePythonAttrs (old: {
-        dependencies = old.dependencies ++ old.optional-dependencies.kobo;
-      });
+    package = pkgs.calibre-web.overridePythonAttrs (old: {
+      dependencies = old.dependencies ++ old.optional-dependencies.kobo;
+    });
     openFirewall = true;
     listen = {
       ip = "0.0.0.0";

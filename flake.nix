@@ -20,13 +20,14 @@
   };
 
   outputs =
-    inputs@{ nixpkgs
-    , nixpkgs-unstable
-    , home-manager
-    , disko
-    , nixos-hardware
-    , flake-utils
-    , ...
+    inputs@{
+      nixpkgs,
+      nixpkgs-unstable,
+      home-manager,
+      disko,
+      nixos-hardware,
+      flake-utils,
+      ...
     }:
     {
       nixosConfigurations.caraxes = nixpkgs.lib.nixosSystem {
@@ -96,27 +97,29 @@
       };
 
     }
-    // flake-utils.lib.eachSystem [
-      "x86_64-linux"
-      "aarch64-linux"
-      "aarch64-darwin" # devshell for driving remote rebuilds from the Mac
-    ]
-      (
-        system:
-        let
-          pkgs = nixpkgs.legacyPackages.${system};
-        in
-        {
-          devShells.default = pkgs.mkShell {
-            buildInputs = with pkgs; [
-              just
-              nil
-              nixpkgs-fmt
-              # Lets non-NixOS machines (e.g. the Mac) drive remote rebuilds
-              # via `just rebuild <host>`, which uses --build-host/--target-host.
-              nixos-rebuild
-            ];
-          };
-        }
-      );
+    //
+      flake-utils.lib.eachSystem
+        [
+          "x86_64-linux"
+          "aarch64-linux"
+          "aarch64-darwin"
+        ]
+        (
+          system:
+          let
+            pkgs = nixpkgs.legacyPackages.${system};
+          in
+          {
+            formatter = pkgs.nixfmt;
+
+            devShells.default = pkgs.mkShell {
+              buildInputs = with pkgs; [
+                just
+                nil
+                nixfmt
+                nixos-rebuild
+              ];
+            };
+          }
+        );
 }
