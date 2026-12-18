@@ -96,6 +96,13 @@
   # graceful shutdowns from the console, etc).
   services.qemuGuest.enable = true;
 
+  # Join the tailnet (SSH access to the VPS even if DNS/firewall is
+  # broken during maintenance). Login is interactive on first boot.
+  services.tailscale = {
+    enable = true;
+    openFirewall = true;
+  };
+
   # Enable the OpenSSH daemon.
   services.openssh = {
     enable = true;
