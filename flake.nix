@@ -79,6 +79,24 @@
         ];
       };
 
+      # Hetzner Cloud aarch64 VPS (Helsinki), converted from Ubuntu.
+      nixosConfigurations.stormcloud = nixpkgs.lib.nixosSystem {
+        system = "aarch64-linux";
+        specialArgs = { inherit inputs; };
+        modules = [
+          disko.nixosModules.disko
+          ./hosts/stormcloud/configuration.nix
+        ];
+      };
+
+      # In-memory installer used to kexec the VPS into NixOS.
+      # See hosts/stormcloud/installer.nix.
+      nixosConfigurations.stormcloud-installer = nixpkgs.lib.nixosSystem {
+        system = "aarch64-linux";
+        specialArgs = { inherit inputs; };
+        modules = [ ./hosts/stormcloud/installer.nix ];
+      };
+
       devShells.${system}.default = pkgs.mkShell {
         buildInputs = with pkgs; [
           just
