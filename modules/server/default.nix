@@ -8,5 +8,6 @@
     ./caddy.nix
     ./paperless.nix
     ./immich.nix
+    ./hermes.nix
   ];
 }

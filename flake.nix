@@ -17,6 +17,9 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
     flake-utils.url = "github:numtide/flake-utils";
+    hermes-agent = {
+      url = "github:NousResearch/hermes-agent";
+    };
   };
 
   outputs =
@@ -27,6 +30,7 @@
       disko,
       nixos-hardware,
       flake-utils,
+      hermes-agent,
       ...
     }:
     {
@@ -78,6 +82,7 @@
         };
         modules = [
           disko.nixosModules.disko
+          hermes-agent.nixosModules.default
           ./hosts/balerion/configuration.nix
           ./modules/server
         ];

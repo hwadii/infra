@@ -40,6 +40,11 @@
       handle @photos {
         reverse_proxy 127.0.0.1:2283
       }
+
+      @hermes host hermes.h.exondation.com
+      handle @hermes {
+        reverse_proxy 127.0.0.1:9120
+      }
     '';
   };
 
