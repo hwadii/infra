@@ -25,6 +25,10 @@ in
     enable = false;
   };
 
+  networking.resolvconf.extraConfig = ''
+    dnsmasq_restart='${pkgs.systemd}/bin/systemctl restart dnsmasq.service'
+  '';
+
   services.dnsmasq = {
     enable = true;
     settings = {
@@ -36,7 +40,7 @@ in
         "tailscale0"
         "lo"
       ];
-      bind-interfaces = true;
+      bind-dynamic = true;
       address = [ "/h.exondation.com/${tailscaleIp}" ];
       domain-needed = true;
       bogus-priv = true;
