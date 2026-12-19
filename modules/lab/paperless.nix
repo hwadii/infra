@@ -7,6 +7,7 @@
     address = "0.0.0.0";
     port = 28981;
     user = "wadii";
+    group = "users";
     dataDir = "/mnt/a/papers";
     settings = {
       PAPERLESS_OCR_LANGUAGE = "fra";
