@@ -9,10 +9,6 @@
     user = "wadii";
     dataDir = "/mnt/a/papers";
     settings = {
-      PAPERLESS_CONSUMER_IGNORE_PATTERN = [
-        ".DS_STORE/*"
-        "desktop.ini"
-      ];
       PAPERLESS_OCR_LANGUAGE = "fra";
       PAPERLESS_OCR_USER_ARGS = {
         optimize = 1;
