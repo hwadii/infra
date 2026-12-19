@@ -1,6 +1,6 @@
 * Refactoring ideas
 
-- Modules as /profiles/ instead of per-host module directories (modules/server,
+- Modules as /profiles/ instead of per-host module directories (modules/lab,
   modules/vps): each service a self-contained toggleable profile so hosts pick
   individual =modules/profiles/<name>= imports instead of an all-or-nothing
   default.nix.

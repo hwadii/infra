@@ -84,7 +84,7 @@
           disko.nixosModules.disko
           hermes-agent.nixosModules.default
           ./hosts/balerion/configuration.nix
-          ./modules/server
+          ./modules/lab
         ];
       };
 
