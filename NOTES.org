@@ -32,9 +32,17 @@
   are on btrfs).
 
 ** Before switching balerion to 26.11
-- [ ] Back up =/mnt/a/papers= (paperless-ngx 3.0: Tantivy reindex on first
-  start, some settings changed; check the upstream v3 migration guide
-  against our four =settings=).
+- [X] Back up =/mnt/a/papers= (paperless-ngx 3.0: Tantivy reindex on first
+  start; the directory holds the sqlite DB, media and index, so one copy
+  covers everything). 2026-12-19: services stopped briefly for a
+  consistent sqlite copy; rsynced to
+  =silverwing:~/backups/balerion-papers-2026-12-19/=.
+- [X] Check the upstream v3 migration guide against our four =settings=:
+  only =PAPERLESS_CONSUMER_IGNORE_PATTERN= was affected (removed in v3;
+  replaced by =PAPERLESS_CONSUMER_IGNORE_PATTERNS=, and our two patterns
+  are built-in defaults now, so the setting was dropped from the module).
+  =PAPERLESS_OCR_LANGUAGE=, =PAPERLESS_OCR_USER_ARGS= and =PAPERLESS_URL=
+  are unchanged.
 
 ** Full list of new modules in 26.11 (for reference)
 programs: brave, dux-calendar, dux-files, btrfs-heatmap, compsize,

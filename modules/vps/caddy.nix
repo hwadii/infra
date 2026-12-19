@@ -1,4 +1,4 @@
-{ pkgs, ... }:
+{ ... }:
 
 {
   services.caddy = {
@@ -23,8 +23,6 @@
     };
   };
 
-  # Serve https://exondation.com from the VM; files are managed
-  # manually under /var/www/exondation.
   systemd.tmpfiles.settings."10-exondation-www"."/var/www/exondation".d = {
     mode = "0755";
     user = "caddy";
