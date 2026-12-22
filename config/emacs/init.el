@@ -530,9 +530,23 @@ The DWIM behaviour of this command is as follows:
      (sql . t)))
   :custom
   (org-hide-emphasis-markers nil)
-  (org-agenda-files '("~/dev/notes/diary.org"))
+  (org-pretty-entities t)
+  (org-agenda-tags-column 0)
+  (org-tags-column 0)
+  (org-insert-heading-respect-content t)
+  (org-fold-catch-invisible-edits 'smart)
+  (org-ellipsis "…")
+  (org-auto-align-tags nil)
+  (org-special-ctrl-a/e t)
   :hook
   (org-mode . auto-fill-mode))
+(use-package org-agenda
+  :ensure nil
+  :custom
+  (org-agenda-files '("~/dev/notes/docket.org"))
+  (org-agenda-skip-scheduled-if-done t)
+  :bind
+  (:map wh-map ("a" . org-agenda)))
 (use-package org-modern
   :ensure t
   :custom
