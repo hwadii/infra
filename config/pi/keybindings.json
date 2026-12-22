@@ -1,0 +1,10 @@
+{
+  "$schema": "https://pi.dev/schemas/keybindings.schema.json",
+  "app.model.cycleForward": "alt+p",
+  "tui.editor.cursorUp": ["up", "ctrl+p"],
+  "app.session.toggleNamedFilter": [],
+  "tui.editor.cursorDown": ["down", "ctrl+n"],
+  "tui.select.up": ["up", "ctrl+p"],
+  "tui.select.down": ["down", "ctrl+n"],
+  "app.models.toggleProvider": []
+}

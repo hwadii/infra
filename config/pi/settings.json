@@ -1,0 +1,16 @@
+{
+  "$schema": "https://pi.dev/schemas/settings.schema.json",
+  "lastChangelogVersion": "1.10.0",
+  "theme": "system",
+  "defaultProvider": "openrouter",
+  "defaultModel": "mistralai/mistral-5-flash",
+  "defaultThinkingLevel": "high",
+  "tuiMode": "fullscreen",
+  "hideThinkingBlock": true,
+  "defaultTools": [
+    "+grep",
+    "+find",
+    "+ls",
+    "+codemode"
+  ]
+}
