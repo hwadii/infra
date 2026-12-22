@@ -1,10 +1,10 @@
 { config, pkgs, ... }:
 
 {
-  home.packages = with pkgs; [ foot ];
+  home.packages = with pkgs; [ ghostty ];
 
-  xdg.configFile."foot" = {
-    source = ../../config/foot;
+  xdg.configFile."ghostty" = {
+    source = ../../config/ghostty;
     recursive = true;
   };
 }
