@@ -1294,7 +1294,7 @@ is reused."
   (flymake-show-diagnostics-at-end-of-line nil)
   (flymake-no-changes-timeout 0.5))
 
-;;; Tenderbolt
+;;; Work laptop
 (when (string-equal (system-name) 'silverwing)
   (use-package sql
     :ensure nil
@@ -1321,7 +1321,13 @@ is reused."
     (add-to-list 'magit-repository-directories '("~/dev/tenderbolt" . 1)))
   (use-package fontaine
     :ensure nil
-    :config (fontaine-set-preset 'macos)))
+    :config (fontaine-set-preset 'macos))
+  (use-package wh-watch
+    :ensure nil
+    :defer t
+    :custom
+    (wh-watch-player "iina")
+    (wh-watch-player-args '("--no-stdin"))))
 (use-package ledger-mode
   :ensure t
   :custom
