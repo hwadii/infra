@@ -1161,7 +1161,8 @@ is reused."
   :if (eq system-type 'darwin)
   :config (ns-auto-titlebar-mode))
 (use-package doric-themes
-  :ensure t)
+  :ensure t
+  :vc (:url "https://github.com/protesilaos/doric-themes" :rev "main"))
 (use-package posframe
   :ensure t
   :pin gnu)
@@ -1219,6 +1220,7 @@ is reused."
 (set-fontset-font t nil "DejaVuSansM Nerd Font" nil 'append)
 (set-fontset-font t 'symbol "DejaVuSansM Nerd Font" nil 'prepend)
 (set-fontset-font t nil "Symbols Nerd Font" nil 'append)
+(set-fontset-font t 'emoji (font-spec :family "Noto Color Emoji"))
 
 ;;; LSP
 (use-package eglot
