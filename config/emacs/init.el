@@ -350,6 +350,7 @@ The DWIM behaviour of this command is as follows:
   ("C-x C-#" . server-edit-abort)
   :bind-keymap ("C-c w" . wh-map)
   :custom
+  (confirm-kill-emacs 'yes-or-no-p)
   (minibuffer-prompt-properties
    '(read-only t intangible t cursor-intangible t face minibuffer-prompt))
   (tab-always-indent t)
@@ -781,7 +782,8 @@ is reused."
   (eshell-history-size (* 1024 256))
   (eshell-history-append t)
   (eshell-hist-ignoredups t)
-  (eshell-buffer-maximum-lines 4096))
+  (eshell-buffer-maximum-lines 4096)
+  (eshell-history-isearch 'dwim))
 (use-package esh-mode
   :ensure nil
   :after eshell
@@ -1133,8 +1135,9 @@ is reused."
   :custom
   (Info-additional-directory-list '("/opt/homebrew/share/info")))
 (use-package stillness-mode
-  :ensure t
-  :init (stillness-mode))
+  :disabled
+  :ensure t)
+  ;; :init (stillness-mode))
 (use-package request
   :ensure t)
 (use-package elfeed
