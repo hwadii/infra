@@ -39,6 +39,9 @@
   # Enable networking
   networking.networkmanager.enable = true;
 
+  # Intel Wi-Fi needs the iwlwifi firmware in addition to the kernel module.
+  hardware.enableRedistributableFirmware = true;
+
   # Set your time zone.
   time.timeZone = "Europe/Paris";
 
