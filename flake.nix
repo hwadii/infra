@@ -24,6 +24,7 @@
 
   outputs =
     inputs@{
+      self,
       nixpkgs,
       nixpkgs-unstable,
       home-manager,
@@ -71,6 +72,15 @@
               pkgs-unstable = import nixpkgs-unstable { system = "x86_64-linux"; };
             };
           }
+        ];
+      };
+
+      nixosConfigurations.sheepstealer-installer = nixpkgs.lib.nixosSystem {
+        system = "x86_64-linux";
+        specialArgs = { inherit self; };
+        modules = [
+          "${nixpkgs}/nixos/modules/installer/cd-dvd/installation-cd-minimal.nix"
+          ./hosts/sheepstealer/installer.nix
         ];
       };
 
