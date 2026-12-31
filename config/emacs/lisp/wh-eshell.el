@@ -7,27 +7,15 @@
 (require 'magit)
 
 (defun wh-eshell--prompt-colors ()
-  "Return prompt colors for the current theme, or nil.
-Doric themes use the Doric palette.  Modus themes and derivatives
-such as the Ef themes use the Modus palette.  Keys are `nix', `cwd',
-`branch', `mark', and `error'."
-  (let ((theme (car custom-enabled-themes)))
-    (cond
-     ((and theme (string-prefix-p "doric-" (symbol-name theme)))
-      (require 'doric-themes)
-      (doric-themes-with-colors
-        `((nix . ,fg-cyan)
-          (cwd . ,fg-shadow-subtle)
-          (branch . ,fg-cyan)
-          (mark . ,fg-yellow)
-          (error . ,fg-red))))
-     ((require 'modus-themes nil t)
-      (modus-themes-with-colors
-        `((nix . ,cyan)
-          (cwd . ,blue-warmer)
-          (branch . ,blue)
-          (mark . ,yellow)
-          (error . ,red-cooler)))))))
+  "Return prompt colors for the current Modus theme or derivative, or nil.
+Keys are `nix', `cwd', `branch', `mark', and `error'."
+  (when (require 'modus-themes nil t)
+    (modus-themes-with-colors
+      `((nix . ,cyan)
+        (cwd . ,blue-warmer)
+        (branch . ,blue)
+        (mark . ,yellow)
+        (error . ,red-cooler)))))
 
 (defun wh-eshell--color (colors key)
   "Return KEY from COLORS, or `unspecified'."
@@ -47,7 +35,7 @@ BRANCH-COLOR faces the name and parentheses; MARK-COLOR faces the asterisk."
               (propertize ")" 'face face)))))
 
 (defun wh-eshell-prompt-function ()
-  "Eshell prompt colored from the current Doric or Modus-family theme.
+  "Eshell prompt colored from the current Modus theme or derivative.
 Looks like \"<nix> ~/p (branch*) >\"."
   (let* ((colors (wh-eshell--prompt-colors))
          (cwd (wh-pwd-shorten-dirs (wh-pwd-replace-home (eshell/pwd)) 1))
