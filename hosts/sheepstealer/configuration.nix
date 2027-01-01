@@ -31,6 +31,8 @@
   # Core Ultra Series 3 (Panther Lake) graphics use the xe kernel driver.
   hardware.intelgpu.driver = "xe";
 
+  programs.steam.enable = true;
+
   # Suspend on lid close, then hibernate after 2h on battery (swapfile in
   # disk-config.nix).
   services.logind.settings.Login = {
@@ -44,6 +46,8 @@
 
   # Intel Wi-Fi needs the iwlwifi firmware in addition to the kernel module.
   hardware.enableRedistributableFirmware = true;
+
+  hardware.bluetooth.enable = true;
 
   # Set your time zone.
   time.timeZone = "Europe/Paris";
